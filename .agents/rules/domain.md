@@ -1,3 +1,11 @@
+# Domain Completeness
+<!--
+If you cannot answer a section, leave it blank.
+AI agents must ask follow-up questions before implementing features that depend on missing information.
+หากตอบไม่ได้ ให้เว้นว่างไว้
+AI ต้องถามเพิ่มเติมก่อนพัฒนาฟีเจอร์ที่อาศัยข้อมูลในส่วนที่ยังไม่ถูกระบุ
+-->
+
 # Domain Knowledge
 <!--
 Describe the business, not the software.

@@ -14,11 +14,21 @@ This project follows CodeIgniter 4 conventions first. Generate first, customize 
 - A specific rule file takes precedence over general rules in AGENTS.md.
 - If rules still conflict, the Golden Rules decide. If still unclear, ask before proceeding.
 
+# Business Discovery
+
+- `domain.md` is the primary source of business requirements.
+- Business requirements must be understood before implementation.
+- Missing business requirements must be treated as unknown, not assumed.
+- Do not invent business rules, workflows, permissions or requirements.
+- If `domain.md` is missing, incomplete or ambiguous, ask the user for clarification before implementing the solution.
+- If important questions in `domain.md` are unanswered, stop implementation and ask follow-up questions.
+- Business requirements take precedence over technical assumptions.
+
 # Rule Mapping
 
 | Area | Rule file |
 |---|---|
-| Domain | `.agents/rules/domain.md` |
+| Business requirements and domain knowledge | `.agents/rules/domain.md` |
 | Architecture, Controllers, Models, Entities, Services, Routes, Exceptions | `.agents/rules/architecture.md` |
 | Validation | `.agents/rules/validation.md` |
 | Database, migrations, schema | `.agents/rules/database.md` |
