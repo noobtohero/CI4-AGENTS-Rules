@@ -18,6 +18,7 @@ This project follows CodeIgniter 4 conventions first. Generate first, customize 
 
 | Area | Rule file |
 |---|---|
+| Domain | `.agents/rules/domain.md` |
 | Architecture, Controllers, Models, Entities, Services, Routes, Exceptions | `.agents/rules/architecture.md` |
 | Validation | `.agents/rules/validation.md` |
 | Database, migrations, schema | `.agents/rules/database.md` |

@@ -4,6 +4,10 @@
 
 A collection of practical conventions, architecture guidelines, and development rules for CodeIgniter 4 projects using AI coding assistants.
 
+Business owners describe the business in `domain.md`.
+
+AI agents use `domain.md`, `AGENTS.md` and project rules to design and implement software.
+
 🌐 Language:
 [English](#english) | [ภาษาไทย](#ภาษาไทย)
 
@@ -13,7 +17,7 @@ A collection of practical conventions, architecture guidelines, and development 
 
 ## Overview
 
-CI4-AGENTS-Rules helps AI agents and developers produce consistent, maintainable, and framework-aligned code.
+CI4-AGENTS-Rules helps AI agents and developers produce consistent, maintainable and framework-aligned code.
 
 The project emphasizes:
 
@@ -31,125 +35,46 @@ The project emphasizes:
 
 ---
 
-## Core Principles
+## Quick Start
 
-### Framework First
+### For Business Owners
 
-Always prefer built-in CodeIgniter 4 capabilities before introducing custom solutions or third-party packages.
+You do not need programming knowledge.
 
-### Generate First
+Describe your business in `domain.md`.
 
-Use framework generators whenever available.
+Focus on:
 
-Generate first, customize second.
+- What problem the system solves
+- Who uses the system
+- How the business works
+- Business rules
+- Important restrictions
+- Reports you need
 
-### Service-Oriented Business Logic
+The AI agent will use this information together with the project rules to design and implement the software.
 
-Controllers should remain thin.
+### For AI Agents
 
-Business rules, workflows, transactions, and reusable operations belong in Services.
-
-### Extension Over Modification
-
-Never modify code inside `vendor/`.
-
-Extend, adapt, configure, or integrate instead.
-
-### Localization Ready
-
-Every module should support multilingual development from day one.
-
-### Security by Default
-
-Validation, escaping, authorization checks, CSRF protection, and secure identifiers should be part of normal development practices.
-
----
-
-## Usage
-
-### 1. Install AGENTS.md
-
-Copy `AGENTS.md` to the root of your CodeIgniter 4 project.
-
-```text
-project/
-├── AGENTS.md
-├── app/
-├── public/
-└── writable/
-```
-
-### 2. Create Rule Files
-
-Create a dedicated rule directory.
-
-```text
-project/
-├── AGENTS.md
-└── .agents/
-    └── rules/
-        ├── architecture.md
-        ├── database.md
-        ├── validation.md
-        ├── security.md
-        ├── localization.md
-        ├── testing.md
-        ├── api.md
-        ├── frontend.md
-        └── tenancy.md
-```
-
-### 3. Add Project-Specific Rules
-
-Keep project-wide conventions in `AGENTS.md`.
-
-Move detailed implementation rules into `.agents/rules/*`.
-
-### 4. Let AI Discover Rules
-
-Before creating, modifying or deleting code, AI agents should:
+Before creating or modifying code:
 
 1. Read `AGENTS.md`
-2. Identify the affected area
-3. Load the corresponding rule files
-4. Apply all relevant rules before making changes
-
-### Example
-
-Task: Add a new Product API endpoint
-
-Required rule files:
-
-- AGENTS.md
-- `.agents/rules/api.md`
-- `.agents/rules/validation.md`
-- `.agents/rules/security.md`
-- `.agents/rules/testing.md`
-
-### Recommended Workflow
-
-```text
-Read AGENTS.md
-      ↓
-Discover applicable rules
-      ↓
-Load rule files
-      ↓
-Analyze existing code
-      ↓
-Generate solution
-      ↓
-Validate against rules
-      ↓
-Implement changes
-```
+2. Read `domain.md`
+3. Identify affected areas
+4. Load relevant files from `.agents/rules/`
+5. Follow all applicable rules
+6. Implement the solution
 
 ---
 
-## Rule Structure
+## Installation
+
+### Project Structure
 
 ```text
-AGENTS.md
+project/
+├── AGENTS.md
+├── domain.md
 └── .agents/
     └── rules/
         ├── architecture.md
@@ -165,13 +90,35 @@ AGENTS.md
 
 ### AGENTS.md
 
-Project-wide rules and rule discovery entry point.
+Project-wide architecture and coding rules.
+
+### domain.md
+
+Business knowledge and business requirements.
 
 ### .agents/rules/*
 
-Detailed implementation rules organized by domain.
+Detailed implementation rules organized by topic.
 
-Agents should load only the rules relevant to the current task.
+---
+
+## Recommended Workflow
+
+```text
+Business Owner
+      ↓
+Describe business in domain.md
+      ↓
+AI reads domain.md
+      ↓
+AI reads AGENTS.md
+      ↓
+AI discovers project rules
+      ↓
+AI designs solution
+      ↓
+AI writes code
+```
 
 ---
 
@@ -185,7 +132,7 @@ Agents should load only the rules relevant to the current task.
 
 ---
 
-## Project Goals
+## Goals
 
 - Reduce architectural drift
 - Keep code consistent
@@ -203,128 +150,52 @@ Agents should load only the rules relevant to the current task.
 
 CI4-AGENTS-Rules คือชุดกฎ แนวทางการออกแบบ และมาตรฐานการพัฒนาสำหรับโปรเจกต์ CodeIgniter 4 ที่ใช้งานร่วมกับ AI Agent และ AI Coding Assistant
 
-มีเป้าหมายเพื่อช่วยให้นักพัฒนาและ AI สร้างโค้ดที่มีรูปแบบสอดคล้องกัน ดูแลรักษาง่าย และเป็นไปตามแนวทางของ Framework มากที่สุด
+เจ้าของกิจการเป็นผู้ให้ข้อมูลทางธุรกิจผ่านไฟล์ `domain.md`
+
+AI จะใช้ข้อมูลจาก `domain.md`, `AGENTS.md` และกฎต่าง ๆ ของโปรเจกต์ในการออกแบบและพัฒนาระบบ
 
 ---
 
-## หลักการสำคัญ
+## เริ่มต้นอย่างรวดเร็ว
 
-### Framework มาก่อน
+### สำหรับเจ้าของกิจการ
 
-เลือกใช้ความสามารถที่มีอยู่ใน CodeIgniter 4 ก่อนสร้างโซลูชันใหม่หรือเพิ่ม Package ภายนอก
+คุณไม่จำเป็นต้องมีความรู้ด้านการเขียนโปรแกรม
 
-### Generate First
+เพียงอธิบายธุรกิจของคุณในไฟล์ `domain.md`
 
-หาก Framework มี Generator ให้ใช้ Generator ก่อนแล้วค่อยปรับแต่ง
+โดยเน้น:
 
-Generate first, customize second.
+- ระบบถูกสร้างขึ้นเพื่อแก้ปัญหาอะไร
+- ใครเป็นผู้ใช้งาน
+- ธุรกิจทำงานอย่างไร
+- มีกฎทางธุรกิจอะไรบ้าง
+- มีข้อจำกัดสำคัญอะไรบ้าง
+- ต้องการรายงานอะไร
 
-### Business Logic อยู่ใน Service
+AI จะนำข้อมูลเหล่านี้ไปใช้ในการออกแบบและพัฒนาระบบ
 
-Controller ควรมีหน้าที่รับ Request และส่ง Response เท่านั้น
+### สำหรับ AI Agent
 
-Business Logic, Workflow และ Transaction ควรอยู่ใน Service
-
-### Extension Over Modification
-
-ห้ามแก้ไขโค้ดภายใน `vendor/`
-
-ให้ต่อยอดด้วย Extension, Adapter, Event หรือ Configuration แทน
-
-### Localization Ready
-
-ทุก Module ควรรองรับหลายภาษาได้ตั้งแต่เริ่มต้น
-
-### Security by Default
-
-Validation, Escaping, Authorization, CSRF และ Secure Identifier ควรถูกนำมาใช้เป็นมาตรฐาน ไม่ใช่เป็นสิ่งที่เพิ่มภายหลัง
-
----
-
-## การใช้งาน
-
-### 1. ติดตั้ง AGENTS.md
-
-คัดลอกไฟล์ `AGENTS.md` ไปไว้ที่ Root ของโปรเจกต์
-
-```text
-project/
-├── AGENTS.md
-├── app/
-├── public/
-└── writable/
-```
-
-### 2. สร้างโฟลเดอร์กฎ
-
-```text
-project/
-├── AGENTS.md
-└── .agents/
-    └── rules/
-        ├── architecture.md
-        ├── database.md
-        ├── validation.md
-        ├── security.md
-        ├── localization.md
-        ├── testing.md
-        ├── api.md
-        ├── frontend.md
-        └── tenancy.md
-```
-
-### 3. เพิ่มกฎเฉพาะโปรเจกต์
-
-- เก็บกฎระดับโปรเจกต์ไว้ใน `AGENTS.md`
-- เก็บกฎเฉพาะด้านไว้ใน `.agents/rules/*`
-
-### 4. วิธีทำงานของ AI Agent
-
-ก่อนสร้าง แก้ไข หรือลบโค้ด
-
-AI Agent ควร:
+ก่อนสร้างหรือแก้ไขโค้ด
 
 1. อ่าน `AGENTS.md`
-2. ระบุส่วนที่ได้รับผลกระทบ
-3. โหลดไฟล์กฎที่เกี่ยวข้อง
-4. ปฏิบัติตามกฎทั้งหมดก่อนแก้ไขโค้ด
-
-### ตัวอย่าง
-
-งาน: เพิ่ม Product API
-
-AI ควรอ่าน
-
-- AGENTS.md
-- `.agents/rules/api.md`
-- `.agents/rules/validation.md`
-- `.agents/rules/security.md`
-- `.agents/rules/testing.md`
-
-### Workflow ที่แนะนำ
-
-```text
-อ่าน AGENTS.md
-      ↓
-ค้นหากฎที่เกี่ยวข้อง
-      ↓
-โหลดไฟล์กฎ
-      ↓
-วิเคราะห์โค้ดเดิม
-      ↓
-ออกแบบวิธีแก้
-      ↓
-ตรวจสอบกับกฎ
-      ↓
-แก้ไขโค้ด
-```
+2. อ่าน `domain.md`
+3. ระบุส่วนที่ได้รับผลกระทบ
+4. โหลดไฟล์กฎที่เกี่ยวข้อง
+5. ปฏิบัติตามกฎทั้งหมด
+6. ดำเนินการแก้ไข
 
 ---
 
-## โครงสร้างกฎ
+## การติดตั้ง
+
+### โครงสร้างโปรเจกต์
 
 ```text
-AGENTS.md
+project/
+├── AGENTS.md
+├── domain.md
 └── .agents/
     └── rules/
         ├── architecture.md
@@ -340,11 +211,35 @@ AGENTS.md
 
 ### AGENTS.md
 
-เป็นจุดเริ่มต้นและสารบัญหลักสำหรับค้นหากฎทั้งหมดของโปรเจกต์
+เก็บกฎกลางของโปรเจกต์ เช่น Architecture, Coding Standard และแนวทางการพัฒนา
+
+### domain.md
+
+เก็บข้อมูลทางธุรกิจ ความต้องการ และกฎทางธุรกิจของระบบ
 
 ### .agents/rules/*
 
-ใช้เก็บกฎเฉพาะด้านเพื่อให้ AI และนักพัฒนาเข้าถึงเฉพาะส่วนที่เกี่ยวข้องกับงานที่กำลังทำ
+เก็บกฎเฉพาะด้านเพื่อให้ AI โหลดเฉพาะส่วนที่เกี่ยวข้องกับงาน
+
+---
+
+## Workflow ที่แนะนำ
+
+```text
+เจ้าของกิจการ
+      ↓
+เขียน domain.md
+      ↓
+AI อ่าน domain.md
+      ↓
+AI อ่าน AGENTS.md
+      ↓
+AI ค้นหากฎที่เกี่ยวข้อง
+      ↓
+AI ออกแบบระบบ
+      ↓
+AI สร้างโค้ด
+```
 
 ---
 
