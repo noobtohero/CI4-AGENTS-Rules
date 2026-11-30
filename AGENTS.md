@@ -2,10 +2,6 @@
 
 This project follows CodeIgniter 4 conventions first. Generate first, customize second. Prefer simple, maintainable and framework-aligned solutions.
 
-# Required Reading
-
-- Skill `ci4-design` (`.agents/skills/ci4-design`) is mandatory when designing features, modules, Services, Models, Controllers, migrations or folder structure.
-
 # Rule Discovery
 
 - AGENTS.md is the index and entry point for all project rules.
